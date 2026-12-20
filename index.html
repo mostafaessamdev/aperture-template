@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperture — Design &amp; Engineering Studio</title>
+<meta name="description" content="Aperture is a small studio building brand systems, product interfaces and websites for companies that care how they are seen.">
+<meta property="og:title" content="Aperture — Design &amp; Engineering Studio">
+<meta property="og:description" content="Brand systems, product interfaces and websites, built with care.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23C8F751' stroke-width='2.5'/%3E%3C/svg%3E">
+<script>document.documentElement.className+=" js";</script>
+<style>
+  :root{
+    --ink:#0A0A0B;
+    --ink-2:#121214;
+    --line:rgba(242,239,233,.14);
+    --paper:#F2EFE9;
+    --muted:#9A9A94;
+    --accent:#C8F751;
+    --pad:clamp(20px,5vw,72px);
+    --max:1320px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--ink);color:var(--paper);
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p{margin:0}
+  ::selection{background:var(--accent);color:var(--ink)}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* ---------- progress ---------- */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60;
+    transition:width .1s linear;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s;
+  }
+  header.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-.01em;font-size:16px}
+  .brand svg{width:26px;height:26px;flex:none}
+  .nav-links{display:flex;gap:34px;font-size:14px;color:#CFCCC5}
+  .nav-links a{position:relative;padding:4px 0}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);
+    transition:width .35s var(--ease);
+  }
+  .nav-links a:hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;border-radius:999px;
+    padding:13px 22px;font-size:14px;font-weight:600;letter-spacing:-.01em;
+    border:1px solid var(--line);transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#0A0A0B;border-color:var(--accent)}
+  .btn-primary:hover{background:#D8FF6B}
+  .btn-ghost:hover{border-color:var(--paper);background:rgba(242,239,233,.05)}
+  .btn svg{width:14px;height:14px}
+  .nav .btn{padding:11px 18px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px);overflow:hidden}
+  .hero-glow{
+    position:absolute;inset:auto -10% 20% auto;width:min(760px,90vw);aspect-ratio:1;
+    background:
+      radial-gradient(closest-side at 40% 45%, rgba(200,247,81,.30), transparent 70%),
+      radial-gradient(closest-side at 65% 60%, rgba(70,120,255,.28), transparent 72%);
+    filter:blur(30px);pointer-events:none;animation:drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    from{transform:translate3d(0,0,0) scale(1)}
+    to{transform:translate3d(-4%,-5%,0) scale(1.12)}
+  }
+  .hero h1{
+    position:relative;
+    font-size:clamp(44px,9.4vw,132px);line-height:.92;letter-spacing:-.045em;font-weight:600;
+    margin:26px 0 0;max-width:15ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero-sub{
+    position:relative;margin-top:30px;max-width:52ch;font-size:clamp(16px,1.9vw,19px);
+    color:#C6C3BC;line-height:1.6;
+  }
+  .hero-actions{position:relative;display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .hero-meta{
+    position:relative;display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,64px);
+    margin-top:clamp(48px,7vw,84px);padding-top:26px;border-top:1px solid var(--line);
+  }
+  .stat b{display:block;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;font-weight:600;line-height:1}
+  .stat span{display:block;margin-top:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:20px 0;overflow:hidden;background:var(--ink-2);
+  }
+  .marquee-track{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{
+    display:inline-flex;align-items:center;gap:34px;padding-right:34px;
+    font-size:clamp(15px,1.9vw,20px);letter-spacing:-.01em;color:#DCD9D2;white-space:nowrap;
+  }
+  .marquee span i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(64px,10vw,132px) 0}
+  .sec-head{display:grid;grid-template-columns:1fr;gap:22px;margin-bottom:clamp(36px,5vw,64px)}
+  .sec-head h2{
+    font-size:clamp(30px,5.2vw,64px);line-height:1;letter-spacing:-.038em;font-weight:600;max-width:20ch;
+  }
+  .sec-head p{color:#B9B6AF;max-width:44ch;font-size:clamp(15px,1.7vw,17px)}
+  @media(min-width:900px){
+    .sec-head{grid-template-columns:1.35fr .65fr;align-items:end;gap:48px}
+    .sec-head p{justify-self:end}
+  }
+
+  /* ---------- work ---------- */
+  .work{display:grid;gap:clamp(18px,2.4vw,28px);grid-template-columns:1fr}
+  @media(min-width:760px){.work{grid-template-columns:1fr 1fr}}
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:var(--ink-2);transition:transform .5s var(--ease),border-color .4s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(200,247,81,.45)}
+  .thumb{position:relative;aspect-ratio:16/11;overflow:hidden;border-bottom:1px solid var(--line)}
+  .thumb::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(10,10,11,.55));
+  }
+  .art-1{background:
+    radial-gradient(120% 90% at 15% 10%, #2B3A12 0%, transparent 60%),
+    radial-gradient(90% 80% at 85% 20%, #123A2E 0%, transparent 55%),
+    linear-gradient(160deg,#0F1011,#1B1D18);}
+  .art-1 .glyph{position:absolute;inset:0;display:grid;place-items:center}
+  .art-1 .glyph div{
+    position:relative;
+    width:44%;aspect-ratio:1;border:1px solid rgba(200,247,81,.5);border-radius:50%;
+    box-shadow:0 0 60px rgba(200,247,81,.18) inset;
+  }
+  .art-1 .glyph div::before,.art-1 .glyph div::after{
+    content:"";position:absolute;inset:0;margin:auto;border-radius:50%;border:1px solid rgba(200,247,81,.22);
+  }
+  .art-1 .glyph div::before{width:70%;height:70%}
+  .art-1 .glyph div::after{width:40%;height:40%}
+  .art-2{background:linear-gradient(135deg,#101318,#1D2430)}
+  .art-2 .bars{position:absolute;left:0;right:0;bottom:0;height:74%;display:flex;align-items:flex-end;gap:8px;padding:0 9% 9%}
+  .art-2 .bars i{display:block;flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,rgba(200,247,81,.9),rgba(200,247,81,.15))}
+  .art-3{background:
+    linear-gradient(120deg,#141014,#1E1620),
+    #141014;}
+  .art-3 .type{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,7vw,76px);font-weight:600;letter-spacing:-.06em;color:#F2EFE9;line-height:1}
+  .art-3 .type i{font-style:normal;color:var(--accent)}
+  .card-body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .card h3{font-size:clamp(20px,2.4vw,26px);letter-spacing:-.025em;font-weight:600;line-height:1.2}
+  .card p{color:#A9A69F;font-size:14.5px;line-height:1.55}
+  .card-link{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent)}
+  .card-link svg{width:13px;height:13px;transition:transform .3s var(--ease)}
+  .card:hover .card-link svg{transform:translate(3px,-3px)}
+
+  /* ---------- services ---------- */
+  .svc{border-top:1px solid var(--line)}
+  .svc-row{
+    display:grid;grid-template-columns:auto 1fr;gap:18px 24px;padding:clamp(22px,3vw,34px) 0;
+    border-bottom:1px solid var(--line);align-items:start;
+  }
+  @media(min-width:820px){.svc-row{grid-template-columns:70px 1.1fr 1.4fr auto;align-items:center}}
+  .svc-row .num{font-size:12px;letter-spacing:.12em;color:var(--muted);padding-top:6px}
+  @media(min-width:820px){.svc-row .num{padding-top:0}}
+  .svc-row h3{font-size:clamp(20px,2.6vw,28px);letter-spacing:-.028em;font-weight:600}
+  .svc-row p{color:#A9A69F;font-size:15px;max-width:46ch}
+  .svc-row .price{font-size:13px;color:var(--paper);white-space:nowrap;border:1px solid var(--line);padding:8px 14px;border-radius:999px;justify-self:start}
+  @media(min-width:820px){.svc-row .price{justify-self:end}}
+
+  /* ---------- quote ---------- */
+  .quote{
+    border:1px solid var(--line);border-radius:22px;padding:clamp(28px,5vw,64px);
+    background:linear-gradient(160deg,rgba(200,247,81,.06),transparent 55%),var(--ink-2);
+  }
+  .quote blockquote{margin:0;font-size:clamp(22px,3.6vw,40px);line-height:1.25;letter-spacing:-.03em;max-width:26ch}
+  .quote blockquote em{font-style:normal;color:var(--accent)}
+  .quote footer{margin-top:30px;display:flex;align-items:center;gap:14px;font-size:14px;color:#B9B6AF}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,#3C4A18,#1A2A22);border:1px solid rgba(200,247,81,.35);
+    display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--accent);
+  }
+
+  /* ---------- process ---------- */
+  .steps{display:grid;gap:clamp(18px,2.4vw,26px);grid-template-columns:1fr;counter-reset:s}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{border-top:1px solid var(--line);padding-top:20px;counter-increment:s}
+  .step::before{content:"0" counter(s);display:block;font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:14px}
+  .step h3{font-size:17px;letter-spacing:-.01em;font-weight:600;margin-bottom:8px}
+  .step p{font-size:14.5px;color:#A9A69F;line-height:1.55}
+
+  /* ---------- cta ---------- */
+  .cta{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:radial-gradient(120% 140% at 80% 0%,rgba(200,247,81,.10),transparent 60%),var(--ink-2);
+    text-align:center;
+  }
+  .cta h2{font-size:clamp(32px,6.4vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin:0 auto;max-width:18ch}
+  .cta p{color:#B9B6AF;margin:22px auto 0;max-width:44ch}
+  .cta .hero-actions{justify-content:center}
+
+  /* ---------- footer ---------- */
+  footer.site{padding:clamp(44px,6vw,72px) 0 40px}
+  .foot-grid{display:grid;gap:32px;grid-template-columns:1fr}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.6fr 1fr 1fr}}
+  .foot-grid h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:500}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px;color:#C6C3BC}
+  .foot-grid a:hover{color:var(--accent)}
+  .foot-bottom{
+    margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+    font-size:12.5px;color:var(--muted);
+  }
+  .big-mark{font-size:clamp(40px,10vw,110px);letter-spacing:-.05em;font-weight:600;line-height:.9;opacity:.12;margin-top:26px}
+
+  /* ---------- reveal ---------- */
+  html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  html.js .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html.js .reveal{opacity:1;transform:none;transition:none}
+    .hero-glow,.marquee-track{animation:none}
+    *{scroll-behavior:auto !important}
+  }
+  html{scroll-behavior:smooth}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .nav{height:64px}
+    .hero h1{max-width:12ch}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Aperture home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#C8F751" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="#C8F751"/></svg>
+      Aperture
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Start a project
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow">Independent studio · Lisbon &amp; remote</p>
+      <h1>Design that <em>earns</em> its keep.</h1>
+      <p class="hero-sub">We build brand systems, product interfaces and websites for companies that care how they are seen. Small team, senior hands, no account managers in between.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Book an intro call
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#work">See selected work</a>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><b>9</b><span>Years in practice</span></div>
+        <div class="stat"><b>40+</b><span>Shipped projects</span></div>
+        <div class="stat"><b>3</b><span>People, full time</span></div>
+        <div class="stat"><b>6–10 wks</b><span>Typical engagement</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Brand systems <i></i> Product interfaces <i></i> Marketing sites <i></i> Design engineering <i></i> Motion <i></i></span>
+      <span>Brand systems <i></i> Product interfaces <i></i> Marketing sites <i></i> Design engineering <i></i> Motion <i></i></span>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Selected work, and what changed.</h2>
+        <p>Every project below shipped to real users. Numbers are the client's, not ours.</p>
+      </div>
+      <div class="work">
+        <article class="card reveal">
+          <div class="thumb art-1"><div class="glyph"><div></div></div></div>
+          <div class="card-body">
+            <div class="card-tags"><span class="tag">Brand</span><span class="tag">Website</span></div>
+            <h3>Harbour — a logistics brand that stopped looking generic</h3>
+            <p>New identity and a 9-page site. Quote requests up 38% in the first quarter after launch.</p>
+            <span class="card-link">View case study
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb art-2">
+            <div class="bars" aria-hidden="true">
+              <i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:56%"></i><i style="height:72%"></i><i style="height:44%"></i>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags"><span class="tag">Product</span><span class="tag">Design system</span></div>
+            <h3>Tally — a dashboard people actually open on Mondays</h3>
+            <p>Rebuilt the reporting flow and a 60-component library. Support tickets on data questions down by half.</p>
+            <span class="card-link">View case study
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb art-3"><div class="type"><span>Atelier<i>.</i></span></div></div>
+          <div class="card-body">
+            <div class="card-tags"><span class="tag">Identity</span><span class="tag">Art direction</span></div>
+            <h3>Atelier Nord — a studio site built like a magazine</h3>
+            <p>Type-led identity and an editorial site with 98 Lighthouse performance on mobile.</p>
+            <span class="card-link">View case study
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb art-1" style="background:radial-gradient(110% 90% at 70% 20%, #22203A 0%, transparent 60%),linear-gradient(160deg,#0E0F12,#171A22)">
+            <div class="glyph"><div style="border-color:rgba(120,150,255,.55);box-shadow:0 0 60px rgba(90,120,255,.20) inset"></div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags"><span class="tag">Web app</span><span class="tag">Front-end</span></div>
+            <h3>Ledger — a finance tool that loads in under a second</h3>
+            <p>Design and build of a client portal. Time to first interaction cut from 4.1s to 0.9s.</p>
+            <span class="card-link">View case study
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>What we do, and what it costs.</h2>
+        <p>Fixed scope, fixed price, one deposit. No hourly surprises halfway through.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-row reveal">
+          <span class="num">01</span>
+          <h3>Brand identity</h3>
+          <p>Naming support, logotype, type and colour system, and a guideline document your team can follow.</p>
+          <span class="price">from $6,500</span>
+        </div>
+        <div class="svc-row reveal">
+          <span class="num">02</span>
+          <h3>Website design &amp; build</h3>
+          <p>5–10 pages, responsive, accessible, hand-coded or on your CMS. Content support included.</p>
+          <span class="price">from $9,000</span>
+        </div>
+        <div class="svc-row reveal">
+          <span class="num">03</span>
+          <h3>Product interface</h3>
+          <p>Flows, screens and a component library your engineers can ship from, with specs and states.</p>
+          <span class="price">from $12,000</span>
+        </div>
+        <div class="svc-row reveal">
+          <span class="num">04</span>
+          <h3>Design engineering</h3>
+          <p>We build the front end ourselves when the design has to survive contact with production.</p>
+          <span class="price">from $8,000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="quote reveal">
+        <blockquote>“They asked harder questions than our own board did, then <em>shipped</em> in eight weeks. We have used nobody else since.”</blockquote>
+        <footer>
+          <span class="avatar" aria-hidden="true">MK</span>
+          <span><strong style="color:#F2EFE9">Marta Kessler</strong><br>Head of Product, Tally</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>How a project runs.</h2>
+        <p>Four stages, weekly calls, one shared document. You always know where things stand.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Intro &amp; audit</h3><p>A 45-minute call, then we read everything you have: site, decks, analytics, support inbox.</p></div>
+        <div class="step reveal"><h3>Direction</h3><p>Two routes, presented in context on your real content. You pick one; we do not average them.</p></div>
+        <div class="step reveal"><h3>Build</h3><p>Design and code in the same sprint, reviewable every Friday on a live staging link.</p></div>
+        <div class="step reveal"><h3>Handover</h3><p>Files, components, documentation and a walkthrough recording. Nothing locked to us.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>Tell us what you are building.</h2>
+      <p>Two slots open for Q1. Send a note with your timeline and we will reply within one working day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:hello@aperture.studio">hello@aperture.studio</a>
+        <a class="btn btn-ghost" href="#work">Review the work first</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#C8F751" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="#C8F751"/></svg>
+          Aperture
+        </a>
+        <p style="color:#A9A69F;font-size:14.5px;max-width:34ch;margin-top:16px">A three-person studio for brand, product and web. Working with teams in Europe and North America.</p>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Dribbble</a></li>
+          <li><a href="mailto:hello@aperture.studio">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="big-mark" aria-hidden="true">APERTURE</div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Aperture Studio. All rights reserved.</span>
+      <span>Lisbon · GMT+1</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var bar=document.getElementById('progress');
+  var head=document.getElementById('topbar');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    if(h.scrollTop>8){head.classList.add('scrolled')}else{head.classList.remove('scrolled')}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    els.forEach(function(el){io.observe(el)});
+  }else{
+    els.forEach(function(el){el.classList.add('in')});
+  }
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
